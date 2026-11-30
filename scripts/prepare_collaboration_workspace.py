@@ -22,6 +22,9 @@ def main():
     missing = [name for name in required if not (archive / name).exists()]
     if missing:
         parser.error('Full archive is missing: ' + ', '.join(missing))
+    archive_manifest = json.loads((archive / '归档清单.json').read_text())
+    if archive_manifest.get('name') != '提交3':
+        parser.error('This repository requires the full 提交3 archive.')
     subprocess.run([sys.executable, str(archive / '创建复现目录.py'),
                     '--mode', args.mode, '--out', str(output)], check=True)
     for name in ['scripts', 'nb_recall', 'configs', 'vendor']:

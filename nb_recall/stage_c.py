@@ -17,7 +17,7 @@ SYSTEM = (
     "frames=[]. ABSTAIN also has frames=[]. The context task separates two skills: "
     "READ asks you to find destination frames from memory/evidence; a controller handles "
     "whether to call this reader, so do not turn READ into a copy of the gate decision. "
-    "For GATE, use the supplied tau thresholds to choose ANSWER/REOBSERVE/ABSTAIN. "
+    "For GATE, choose ANSWER when tau reaches tau_hi; otherwise choose REOBSERVE. Initial uncertainty must request reobservation, not immediate ABSTAIN. "
     "For READ choose one supported clip per destination group, preserving order. "
     "Do not invent unseen evidence."
 )

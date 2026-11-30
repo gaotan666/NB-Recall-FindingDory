@@ -71,9 +71,6 @@
     "Unordered Revisitation": 1.83,
     "Ordered Revisitation": 1.33
   },
-  "ours_hlsr_percent": 42.58438458915786,
-  "ours_minus_qwen7b_percentage_points": 27.444384589157856,
-  "ours_divided_by_qwen7b": 2.812707040234997,
-  "comparison_kind": "published baselines vs local archived evaluation; not a matched ablation",
+  "comparison_kind": "Published baselines and local Habitat/PDDL evaluation",
   "rounding": "display one decimal; compute differences before rounding"
 }

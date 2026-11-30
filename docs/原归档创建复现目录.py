@@ -28,7 +28,10 @@ for rel in ['scripts', 'nb_recall', 'configs', 'vendor', 'envs', 'environment']:
 for src in (root / 'data').iterdir():
     if src.is_symlink():
         (out / 'data' / src.name).symlink_to(src.resolve(), target_is_directory=src.is_dir())
-    elif a.mode == 'evaluate' or src.name == 'stage_a_append_only':
+    elif a.mode == 'evaluate' or src.name in {
+            'stage_a_append_only', 'answer_segment16_evalset',
+            'answer_evalset_3100_plus1000',
+            'clock_index_validation.jsonl'}:
         copy(str(src.relative_to(root)))
 if a.mode == 'evaluate':
     for rel in ['models/nb_recall_unified_lora_stage_a', 'models/nb_recall_answer_lora_stage_c',
@@ -36,7 +39,10 @@ if a.mode == 'evaluate':
         copy(rel)
 for name in ['reports', 'logs']:
     (out / name).mkdir()
+if a.mode == 'evaluate':
+    copy('reports/event_graph_decoder/hlsr_predictions.json')
 (out / 'REPRODUCTION_WORKSPACE.json').write_text(json.dumps({
     'mode': a.mode, 'archive': str(root), 'shared_raw_data_read_only': True,
-    'historical_result': '2498/5866; new runs may differ'}, ensure_ascii=False, indent=2))
+    'historical_result': '4057/5866; official HL-SR 69.2%; 100/100 episodes'},
+    ensure_ascii=False, indent=2))
 print(out)

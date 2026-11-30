@@ -28,6 +28,8 @@ parser = argparse.ArgumentParser()
 parser.add_argument('--episode', type=int, required=True)
 parser.add_argument('--step', type=int, default=700)
 parser.add_argument('--task', default='', help='One task_# for alignment smoke; default evaluates every official task')
+parser.add_argument('--tasks', default='',
+                    help='Comma-separated task_# list; evaluated in one replay')
 parser.add_argument('--max-steps', type=int, default=6000)
 parser.add_argument('--seed', type=int, default=None,
                     help='Optional simulator replay seed; matches the official eval entrypoint when set to 100')
@@ -40,11 +42,19 @@ if args.prediction_manifest is None:
     args.prediction_manifest = f'reports/stage_c_validation_{args.step}_framepack/hlsr_cached_predictions.json'
 cache = json.loads((ROOT / args.prediction_manifest).read_text())
 predictions = cache['episodes'][ep]
+if args.task and args.tasks:
+    raise RuntimeError('Use either --task or --tasks, not both')
+requested_tasks = ([args.task] if args.task else
+                   [task.strip() for task in args.tasks.split(',') if task.strip()])
+selected_tasks = [task for task in requested_tasks if task in predictions]
 if args.task and args.task not in predictions:
     raise RuntimeError(f'No frozen prediction for {ep} {args.task}')
 overrides = [f'habitat.dataset.episode_ids=[{args.episode}]']
-if args.task:
-    overrides.append(f'habitat.task.instructions_to_evaluate=[{args.task}]')
+if requested_tasks:
+    if not selected_tasks:
+        raise RuntimeError(f'None of the requested tasks exist for {ep}')
+    overrides.append(
+        f"habitat.task.instructions_to_evaluate=[{','.join(selected_tasks)}]")
 with initialize_config_module(config_module='findingdory.config', version_base=None):
     cfg = compose(config_name='baseline/qwen_imagenav', overrides=overrides)
 with open_dict(cfg):
@@ -130,6 +140,15 @@ try:
         'video_frame_90_mae': frame_mae(90, agent._observations[90]),
         'video_last_frame_mae': frame_mae(95, agent._observations[-1]),
     }
+    # Persist the 96 sampled ego positions as provenance for later spatial
+    # retrieval audits.  This is read-only logging and does not affect the
+    # frozen predictions or any simulator metric in this run.
+    trajectory_positions = []
+    for state in agent._agent_states:
+        position = getattr(state, 'position', None)
+        trajectory_positions.append(
+            [float(value) for value in np.asarray(position).reshape(-1)[:3]]
+            if position is not None else None)
     print('ALIGNMENT', json.dumps(alignment), flush=True)
     # Some encoded videos have a divergent initial frame even when their
     # subsequent sampled trajectory is identical to the simulator replay.
@@ -151,7 +170,7 @@ try:
                 cv2.imwrite(str(probe / f'video_{index:02d}.png'), bgr)
         raise RuntimeError(f'Offline video and simulator trajectory do not align: {alignment}')
 
-    expected = 1 if args.task else len(predictions)
+    expected = len(selected_tasks) if requested_tasks else len(predictions)
     while not env.episode_over and len(results) < expected:
         task_id = env._task.current_task_id
         if task_id not in predictions:
@@ -203,10 +222,12 @@ try:
               'alignment_video': args.alignment_video or f'data/findingdory-subsampled-96/videos/val/{ep}.mp4',
               'adapter_sha256': cache['adapter_sha256'],
               'alignment': alignment, 'simulator_steps': steps,
+              'sampled_agent_positions': trajectory_positions,
               'questions': len(results),
               'high_level_successes': sum(r['high_level_goal_success'] for r in results),
               'results': results}
-    suffix = f'_{args.task}' if args.task else ''
+    suffix = (f'_{args.task}' if args.task else
+              ('_taskset' if args.tasks else ''))
     (out_dir / f'{ep}{suffix}.json').write_text(json.dumps(report, ensure_ascii=False, indent=2))
     print('SUMMARY', json.dumps({k: report[k] for k in ('episode', 'simulator_steps',
                                                        'questions', 'high_level_successes')}), flush=True)
