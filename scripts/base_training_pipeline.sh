@@ -2,9 +2,10 @@
 set -euo pipefail
 cd -- "$(dirname -- "$0")/.."
 if [[ ! -f REPRODUCTION_WORKSPACE.json ]]; then
-  echo '请先用 创建复现目录.py 创建工作副本，不在归档目录内运行实验。' >&2
+  echo '请按 全流程运行说明.md 建立工作副本后运行。' >&2
   exit 1
 fi
+mkdir -p logs
 export PYTHONPATH="$PWD/vendor/findingdory-habitat:$PWD"
 export OMP_NUM_THREADS=4 TOKENIZERS_PARALLELISM=false NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1
 stage="${1:-help}"

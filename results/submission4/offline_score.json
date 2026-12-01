@@ -1,0 +1,631 @@
+{
+  "scope": "offline all goals hit, one selected frame per goal",
+  "episodes": [
+    "ep_1",
+    "ep_2",
+    "ep_3",
+    "ep_4",
+    "ep_5",
+    "ep_6",
+    "ep_7",
+    "ep_8",
+    "ep_9",
+    "ep_10",
+    "ep_11",
+    "ep_12",
+    "ep_13",
+    "ep_14",
+    "ep_15",
+    "ep_16",
+    "ep_17",
+    "ep_18",
+    "ep_19",
+    "ep_20",
+    "ep_21",
+    "ep_22",
+    "ep_23",
+    "ep_24",
+    "ep_25",
+    "ep_26",
+    "ep_27",
+    "ep_28",
+    "ep_29",
+    "ep_30",
+    "ep_31",
+    "ep_32",
+    "ep_33",
+    "ep_34",
+    "ep_35",
+    "ep_36",
+    "ep_37",
+    "ep_38",
+    "ep_39",
+    "ep_40",
+    "ep_41",
+    "ep_42",
+    "ep_43",
+    "ep_44",
+    "ep_45",
+    "ep_46",
+    "ep_47",
+    "ep_48",
+    "ep_49",
+    "ep_50",
+    "ep_51",
+    "ep_52",
+    "ep_53",
+    "ep_54",
+    "ep_55",
+    "ep_56",
+    "ep_57",
+    "ep_58",
+    "ep_59",
+    "ep_60",
+    "ep_61",
+    "ep_62",
+    "ep_63",
+    "ep_64",
+    "ep_65",
+    "ep_66",
+    "ep_67",
+    "ep_68",
+    "ep_69",
+    "ep_70",
+    "ep_71",
+    "ep_72",
+    "ep_73",
+    "ep_74",
+    "ep_75",
+    "ep_76",
+    "ep_77",
+    "ep_78",
+    "ep_79",
+    "ep_80",
+    "ep_81",
+    "ep_82",
+    "ep_83",
+    "ep_84",
+    "ep_85",
+    "ep_86",
+    "ep_87",
+    "ep_88",
+    "ep_89",
+    "ep_90",
+    "ep_91",
+    "ep_92",
+    "ep_93",
+    "ep_94",
+    "ep_95",
+    "ep_96",
+    "ep_97",
+    "ep_98",
+    "ep_99",
+    "ep_100"
+  ],
+  "generated_record_questions": 3247,
+  "changed_frames": 2738,
+  "video_replacement": {
+    "hit": 3610,
+    "total": 5866,
+    "percent": 61.54
+  },
+  "by_episode": {
+    "ep_1": {
+      "hit": 40,
+      "total": 52,
+      "percent": 76.92
+    },
+    "ep_2": {
+      "hit": 40,
+      "total": 53,
+      "percent": 75.47
+    },
+    "ep_3": {
+      "hit": 47,
+      "total": 53,
+      "percent": 88.68
+    },
+    "ep_4": {
+      "hit": 38,
+      "total": 52,
+      "percent": 73.08
+    },
+    "ep_5": {
+      "hit": 45,
+      "total": 53,
+      "percent": 84.91
+    },
+    "ep_6": {
+      "hit": 46,
+      "total": 53,
+      "percent": 86.79
+    },
+    "ep_7": {
+      "hit": 31,
+      "total": 51,
+      "percent": 60.78
+    },
+    "ep_8": {
+      "hit": 41,
+      "total": 52,
+      "percent": 78.85
+    },
+    "ep_9": {
+      "hit": 43,
+      "total": 52,
+      "percent": 82.69
+    },
+    "ep_10": {
+      "hit": 38,
+      "total": 52,
+      "percent": 73.08
+    },
+    "ep_11": {
+      "hit": 47,
+      "total": 60,
+      "percent": 78.33
+    },
+    "ep_12": {
+      "hit": 44,
+      "total": 60,
+      "percent": 73.33
+    },
+    "ep_13": {
+      "hit": 49,
+      "total": 60,
+      "percent": 81.67
+    },
+    "ep_14": {
+      "hit": 47,
+      "total": 60,
+      "percent": 78.33
+    },
+    "ep_15": {
+      "hit": 47,
+      "total": 59,
+      "percent": 79.66
+    },
+    "ep_16": {
+      "hit": 51,
+      "total": 60,
+      "percent": 85.0
+    },
+    "ep_17": {
+      "hit": 42,
+      "total": 52,
+      "percent": 80.77
+    },
+    "ep_18": {
+      "hit": 33,
+      "total": 59,
+      "percent": 55.93
+    },
+    "ep_19": {
+      "hit": 47,
+      "total": 60,
+      "percent": 78.33
+    },
+    "ep_20": {
+      "hit": 45,
+      "total": 59,
+      "percent": 76.27
+    },
+    "ep_21": {
+      "hit": 49,
+      "total": 60,
+      "percent": 81.67
+    },
+    "ep_22": {
+      "hit": 46,
+      "total": 60,
+      "percent": 76.67
+    },
+    "ep_23": {
+      "hit": 44,
+      "total": 60,
+      "percent": 73.33
+    },
+    "ep_24": {
+      "hit": 41,
+      "total": 60,
+      "percent": 68.33
+    },
+    "ep_25": {
+      "hit": 43,
+      "total": 60,
+      "percent": 71.67
+    },
+    "ep_26": {
+      "hit": 47,
+      "total": 60,
+      "percent": 78.33
+    },
+    "ep_27": {
+      "hit": 34,
+      "total": 60,
+      "percent": 56.67
+    },
+    "ep_28": {
+      "hit": 38,
+      "total": 60,
+      "percent": 63.33
+    },
+    "ep_29": {
+      "hit": 42,
+      "total": 60,
+      "percent": 70.0
+    },
+    "ep_30": {
+      "hit": 38,
+      "total": 60,
+      "percent": 63.33
+    },
+    "ep_31": {
+      "hit": 41,
+      "total": 60,
+      "percent": 68.33
+    },
+    "ep_32": {
+      "hit": 35,
+      "total": 60,
+      "percent": 58.33
+    },
+    "ep_33": {
+      "hit": 37,
+      "total": 59,
+      "percent": 62.71
+    },
+    "ep_34": {
+      "hit": 38,
+      "total": 60,
+      "percent": 63.33
+    },
+    "ep_35": {
+      "hit": 46,
+      "total": 53,
+      "percent": 86.79
+    },
+    "ep_36": {
+      "hit": 36,
+      "total": 60,
+      "percent": 60.0
+    },
+    "ep_37": {
+      "hit": 45,
+      "total": 60,
+      "percent": 75.0
+    },
+    "ep_38": {
+      "hit": 42,
+      "total": 60,
+      "percent": 70.0
+    },
+    "ep_39": {
+      "hit": 42,
+      "total": 59,
+      "percent": 71.19
+    },
+    "ep_40": {
+      "hit": 41,
+      "total": 55,
+      "percent": 74.55
+    },
+    "ep_41": {
+      "hit": 48,
+      "total": 60,
+      "percent": 80.0
+    },
+    "ep_42": {
+      "hit": 33,
+      "total": 60,
+      "percent": 55.0
+    },
+    "ep_43": {
+      "hit": 43,
+      "total": 59,
+      "percent": 72.88
+    },
+    "ep_44": {
+      "hit": 37,
+      "total": 60,
+      "percent": 61.67
+    },
+    "ep_45": {
+      "hit": 47,
+      "total": 60,
+      "percent": 78.33
+    },
+    "ep_46": {
+      "hit": 43,
+      "total": 60,
+      "percent": 71.67
+    },
+    "ep_47": {
+      "hit": 41,
+      "total": 60,
+      "percent": 68.33
+    },
+    "ep_48": {
+      "hit": 38,
+      "total": 60,
+      "percent": 63.33
+    },
+    "ep_49": {
+      "hit": 39,
+      "total": 60,
+      "percent": 65.0
+    },
+    "ep_50": {
+      "hit": 41,
+      "total": 60,
+      "percent": 68.33
+    },
+    "ep_51": {
+      "hit": 41,
+      "total": 59,
+      "percent": 69.49
+    },
+    "ep_52": {
+      "hit": 38,
+      "total": 60,
+      "percent": 63.33
+    },
+    "ep_53": {
+      "hit": 39,
+      "total": 59,
+      "percent": 66.1
+    },
+    "ep_54": {
+      "hit": 30,
+      "total": 60,
+      "percent": 50.0
+    },
+    "ep_55": {
+      "hit": 38,
+      "total": 60,
+      "percent": 63.33
+    },
+    "ep_56": {
+      "hit": 36,
+      "total": 60,
+      "percent": 60.0
+    },
+    "ep_57": {
+      "hit": 43,
+      "total": 59,
+      "percent": 72.88
+    },
+    "ep_58": {
+      "hit": 35,
+      "total": 60,
+      "percent": 58.33
+    },
+    "ep_59": {
+      "hit": 39,
+      "total": 53,
+      "percent": 73.58
+    },
+    "ep_60": {
+      "hit": 40,
+      "total": 60,
+      "percent": 66.67
+    },
+    "ep_61": {
+      "hit": 33,
+      "total": 59,
+      "percent": 55.93
+    },
+    "ep_62": {
+      "hit": 21,
+      "total": 59,
+      "percent": 35.59
+    },
+    "ep_63": {
+      "hit": 17,
+      "total": 59,
+      "percent": 28.81
+    },
+    "ep_64": {
+      "hit": 38,
+      "total": 60,
+      "percent": 63.33
+    },
+    "ep_65": {
+      "hit": 28,
+      "total": 60,
+      "percent": 46.67
+    },
+    "ep_66": {
+      "hit": 32,
+      "total": 53,
+      "percent": 60.38
+    },
+    "ep_67": {
+      "hit": 21,
+      "total": 60,
+      "percent": 35.0
+    },
+    "ep_68": {
+      "hit": 40,
+      "total": 60,
+      "percent": 66.67
+    },
+    "ep_69": {
+      "hit": 39,
+      "total": 60,
+      "percent": 65.0
+    },
+    "ep_70": {
+      "hit": 29,
+      "total": 60,
+      "percent": 48.33
+    },
+    "ep_71": {
+      "hit": 21,
+      "total": 59,
+      "percent": 35.59
+    },
+    "ep_72": {
+      "hit": 42,
+      "total": 60,
+      "percent": 70.0
+    },
+    "ep_73": {
+      "hit": 26,
+      "total": 59,
+      "percent": 44.07
+    },
+    "ep_74": {
+      "hit": 32,
+      "total": 60,
+      "percent": 53.33
+    },
+    "ep_75": {
+      "hit": 36,
+      "total": 59,
+      "percent": 61.02
+    },
+    "ep_76": {
+      "hit": 24,
+      "total": 60,
+      "percent": 40.0
+    },
+    "ep_77": {
+      "hit": 20,
+      "total": 60,
+      "percent": 33.33
+    },
+    "ep_78": {
+      "hit": 42,
+      "total": 59,
+      "percent": 71.19
+    },
+    "ep_79": {
+      "hit": 37,
+      "total": 60,
+      "percent": 61.67
+    },
+    "ep_80": {
+      "hit": 32,
+      "total": 60,
+      "percent": 53.33
+    },
+    "ep_81": {
+      "hit": 35,
+      "total": 60,
+      "percent": 58.33
+    },
+    "ep_82": {
+      "hit": 28,
+      "total": 60,
+      "percent": 46.67
+    },
+    "ep_83": {
+      "hit": 30,
+      "total": 60,
+      "percent": 50.0
+    },
+    "ep_84": {
+      "hit": 30,
+      "total": 60,
+      "percent": 50.0
+    },
+    "ep_85": {
+      "hit": 20,
+      "total": 59,
+      "percent": 33.9
+    },
+    "ep_86": {
+      "hit": 26,
+      "total": 60,
+      "percent": 43.33
+    },
+    "ep_87": {
+      "hit": 34,
+      "total": 59,
+      "percent": 57.63
+    },
+    "ep_88": {
+      "hit": 32,
+      "total": 60,
+      "percent": 53.33
+    },
+    "ep_89": {
+      "hit": 28,
+      "total": 60,
+      "percent": 46.67
+    },
+    "ep_90": {
+      "hit": 17,
+      "total": 59,
+      "percent": 28.81
+    },
+    "ep_91": {
+      "hit": 19,
+      "total": 58,
+      "percent": 32.76
+    },
+    "ep_92": {
+      "hit": 36,
+      "total": 60,
+      "percent": 60.0
+    },
+    "ep_93": {
+      "hit": 24,
+      "total": 60,
+      "percent": 40.0
+    },
+    "ep_94": {
+      "hit": 29,
+      "total": 60,
+      "percent": 48.33
+    },
+    "ep_95": {
+      "hit": 22,
+      "total": 60,
+      "percent": 36.67
+    },
+    "ep_96": {
+      "hit": 36,
+      "total": 60,
+      "percent": 60.0
+    },
+    "ep_97": {
+      "hit": 28,
+      "total": 59,
+      "percent": 47.46
+    },
+    "ep_98": {
+      "hit": 13,
+      "total": 60,
+      "percent": 21.67
+    },
+    "ep_99": {
+      "hit": 16,
+      "total": 60,
+      "percent": 26.67
+    },
+    "ep_100": {
+      "hit": 22,
+      "total": 59,
+      "percent": 37.29
+    }
+  },
+  "no_graph_control": {
+    "hit": 2789,
+    "total": 5866,
+    "percent": 47.55
+  },
+  "on_routed_questions": {
+    "video_replacement": {
+      "hit": 2308,
+      "total": 3247,
+      "percent": 71.08
+    },
+    "no_graph_control": {
+      "hit": 1487,
+      "total": 3247,
+      "percent": 45.8
+    }
+  }
+}

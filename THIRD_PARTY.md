@@ -1,6 +1,6 @@
 # Third-party source
 
-`vendor/findingdory-habitat/` is the FindingDory source snapshot used by Submission 3, including local simulator and evaluation adaptations. The upstream revision is recorded in `environment/vendor_revision.txt`.
+`vendor/findingdory-habitat/` contains the FindingDory source snapshot and simulator adaptations used for the local HL-SR evaluation. The upstream revision is recorded in `environment/vendor_revision.txt`.
 
 Nested Habitat source and its existing LICENSE files are preserved. Third-party code remains subject to its respective original licenses; this repository does not relicense it. Large media, datasets, environments, weights and Git metadata are excluded from the source snapshot distributed here.
 

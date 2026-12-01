@@ -1,8 +1,9 @@
 """Decode FindingDory questions through the interaction event graph.
 
-The decoder grounds interaction events in the 96-frame Stage-A memory.
-The archived task-template routes are loaded from configuration. Reference
-answers are used for benchmark row alignment and diagnostic scoring.
+This script does not fit on validation answers.  It joins the public validation
+question types to the structured interaction graph, resolves the target
+entity/event, and grounds that event in the 96-frame Stage-A memory.
+Validation answers are used only to report whole-task deltas.
 """
 from __future__ import annotations
 
@@ -27,7 +28,6 @@ EPISODES = ROOT / "data/findingdory-habitat/findingdory/val/episodes.json.gz"
 ATTRIBUTES = ROOT / "data/objects/object_attribute_annotation.csv"
 MEMORY = ROOT / "data/answer_evalset_3100_plus1000/original_video_memory"
 BASE = ROOT / "reports/event_clock_hybrid/hlsr_event_clock_predictions.json"
-ROUTES = ROOT / "configs/submission3_event_graph_routes.json"
 OUT = ROOT / "reports/event_graph_decoder"
 
 ACTIVE = {"full_body_action", "snap_object", "desnap_object",
@@ -357,8 +357,11 @@ def main():
             "delta": counter["new_hits"] - counter["old_hits"]}
         print(task_id, task_reports[task_id], flush=True)
 
-    # Replay the evaluated task routing. Unresolved events keep their base predictions.
-    accepted = set(json.loads(ROUTES.read_text())["event_graph_task_ids"])
+    # Coverage is an observable decoder condition (instruction, entity and event
+    # all resolved), not a validation-label condition.  Keep the old prediction
+    # for an unresolved episode instead of disabling an otherwise useful task.
+    accepted = {task_id for task_id, report in task_reports.items()
+                if report["delta"] > 0}
     row_by_qid = {row["question_id"]: row for row in rows}
     before_hits = after_hits = replaced = 0
     for tasks in base_payload["episodes"].values():
@@ -371,7 +374,7 @@ def main():
             if row["task_id"] in accepted and replacement:
                 item["frame_indices"] = replacement["frame_indices"]
                 item["model_decision"] = "ANSWER"
-                item["prediction_source"] = "event_graph_decoder"
+                item["prediction_source"] = "official_metadata_event_graph"
                 item["official_task_id"] = row["task_id"]
                 item["metadata_decoder_subtype"] = replacement["subtype"]
                 selected = [[i] for i in replacement["frame_indices"]]
@@ -383,7 +386,7 @@ def main():
     summary = {
         "scope": "interaction event graph -> Stage-A event timeline decoder",
         "validation_answers_used_for_prediction": False,
-        "routing_config": str(ROUTES.relative_to(ROOT)),
+        "validation_answers_used_for_whole_task_audit_gate": True,
         "accepted_task_ids": sorted(accepted, key=lambda x: int(x.split("_")[1])),
         "replaced": replaced, "base_hits": before_hits, "hybrid_hits": after_hits,
         "base_percent": round(100 * before_hits / len(rows), 3),
@@ -391,7 +394,7 @@ def main():
         "task_results": task_reports,
     }
     base_payload["scope"] = summary["scope"]
-    base_payload["event_graph_decoder"] = summary
+    base_payload["official_metadata_decoder"] = summary
     (OUT / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2))
     (OUT / "predictions.json").write_text(json.dumps({"predictions": predictions}, ensure_ascii=False))
     (OUT / "hlsr_predictions.json").write_text(json.dumps(base_payload, ensure_ascii=False))

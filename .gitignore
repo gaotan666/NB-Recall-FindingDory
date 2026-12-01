@@ -5,6 +5,7 @@
 /logs/
 /reports/
 /runs/
+/视频记录员/输出/
 /.venv/
 /.env
 /.env.*

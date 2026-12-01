@@ -34,6 +34,8 @@ parser.add_argument('--max-steps', type=int, default=6000)
 parser.add_argument('--seed', type=int, default=None,
                     help='Optional simulator replay seed; matches the official eval entrypoint when set to 100')
 parser.add_argument('--prediction-manifest',default=None)
+parser.add_argument('--result-root', type=Path, default=None,
+                    help='Write simulator results to an explicit run directory')
 parser.add_argument('--alignment-video',default=None,
                     help='Question-blind simulator replay video when the public video follows a different trajectory')
 args = parser.parse_args()
@@ -57,11 +59,12 @@ if requested_tasks:
         f"habitat.task.instructions_to_evaluate=[{','.join(selected_tasks)}]")
 with initialize_config_module(config_module='findingdory.config', version_base=None):
     cfg = compose(config_name='baseline/qwen_imagenav', overrides=overrides)
+result_root = args.result_root or ROOT / f'reports/stage_c_validation_{args.step}_framepack'
 with open_dict(cfg):
     cfg.habitat_baselines.agent.config.prompt_file = str(
         ROOT / 'vendor/findingdory-habitat/findingdory/policies/llm/prompts/qwen_prompt.txt')
-    cfg.habitat_baselines.agent.config.output_folder = str(ROOT / f'reports/stage_c_validation_{args.step}_framepack/agent/{ep}')
-    cfg.habitat_baselines.agent.config.vlm_temp_folder = str(ROOT / f'reports/stage_c_validation_{args.step}_framepack/temp/{ep}')
+    cfg.habitat_baselines.agent.config.output_folder = str(result_root / 'agent' / ep)
+    cfg.habitat_baselines.agent.config.vlm_temp_folder = str(result_root / 'temp' / ep)
 cfg = patch_config(cfg)
 if args.seed is not None:
     random.seed(args.seed)
@@ -92,7 +95,7 @@ agent.episode_index = args.episode
 results = []
 alignment = {}
 steps = 0
-out_dir = ROOT / f'reports/stage_c_validation_{args.step}_framepack/hlsr_official'
+out_dir = result_root / 'hlsr_official'
 out_dir.mkdir(parents=True, exist_ok=True)
 
 
@@ -156,7 +159,7 @@ try:
                                           'video_frame_47_mae',
                                           'video_frame_90_mae',
                                           'video_last_frame_mae')):
-        probe = ROOT / f'reports/stage_c_validation_{args.step}_framepack/alignment' / ep
+        probe = result_root / 'alignment' / ep
         probe.mkdir(parents=True, exist_ok=True)
         for index in (0, 10, 47, 90, 95):
             cv2.imwrite(str(probe / f'sim_{index:02d}.png'),
